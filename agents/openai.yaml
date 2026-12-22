@@ -1,0 +1,4 @@
+interface:
+  display_name: "Beastbane"
+  short_description: "Reproduce overlooked bugs and verify focused repairs"
+  default_prompt: "Use $beastbane to revisit this repository for bugs, bottlenecks and confusing workflows. Reproduce a candidate and verify that existing behavior stays intact."

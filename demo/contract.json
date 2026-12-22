@@ -1,0 +1,46 @@
+{
+  "fixture": "deferred",
+  "environment": "synthetic",
+  "base": "original",
+  "changes": [
+    "lib.mjs"
+  ],
+  "command": "node probe.mjs",
+  "cases": [
+    {
+      "id": "ordinary",
+      "mode": "preserve"
+    },
+    {
+      "id": "independent",
+      "mode": "preserve"
+    },
+    {
+      "id": "late",
+      "mode": "fix",
+      "basis": "latest query renders",
+      "expected": {
+        "error": null,
+        "effects": [
+          "b"
+        ],
+        "output": [
+          "b",
+          "a"
+        ]
+      }
+    },
+    {
+      "id": "late-after-failure",
+      "mode": "fix",
+      "basis": "An unsuccessful latest query must not revive stale results.",
+      "expected": {
+        "error": "broken",
+        "effects": [],
+        "output": [
+          "a"
+        ]
+      }
+    }
+  ]
+}
