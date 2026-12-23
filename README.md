@@ -2,13 +2,38 @@
 
 # Beastbane
 
-**Revisit an existing codebase with a new model.** Beastbane is a skill for coding agents that helps you reproduce overlooked bugs, measure slow paths and spot frustrating workflows. It compares each proposed fix against the controls you record.
+**New model. New beast. Unleash it.**
 
-[Install](#install) · [Usage](#usage) · [Run the demo](#two-patches-which-one-ships) · [Timed reviews](references/timed.md)
+Beastbane is a skill for Claude Code and Codex. Give a new model a project you already know. Ask it to find a missed bug, a slow path or a frustrating workflow, then check a proposed fix against the behavior you want to keep.
+
+[Install](#install) · [Try it](#usage) · [Run the demo](#two-patches-which-one-ships) · [Timed reviews](references/timed.md)
+
+## What did the new model catch?
+
+In [CLI Manager v1.60.0](https://github.com/woorichicken/CLI_manager/tree/dc5516440719abae99410ef990c8909e5dd07d9e), switching a session map from **oldest first** to **newest first** could make a direct child disappear from view.
+
+Session A opened B and C. An older saved link also connected B to C. When the traversal visited B first, it placed C under B. The map only shows one level, so C became a count under B.
+
+| Sort order | Direct children shown under A |
+| --- | --- |
+| Oldest first | C and B |
+| Newest first | B, with one more session below it |
+
+We ran three paired reviews with Opus 5.5 and 5.6 on code from nine files. Independent AI reviewers checked the reports against the actual functions without seeing model names. Across the six runs, we confirmed **seven distinct causes**.
+
+| Reported by | Confirmed causes |
+| --- | ---: |
+| Opus 5.5 only | 2 |
+| Both models | 1 |
+| Opus 5.6 only | 4 |
+
+Opus 5.6 found the sorting issue in **one of its three runs**. Opus 5.5 alone caught a duplicate store read when adding checklist items. Each model reported two causes consistently across all three runs. These counts describe this selection and budget.
+
+[Reproduce the map issue and see all six runs](references/cli-manager.md) · No model or API key required for the replay.
 
 ## Two patches. Which one ships?
 
-Both patches keep stale search results off the screen. One breaks an unrelated search box.
+This separate, synthetic example tests whether a fix preserves existing behavior. Both patches keep stale search results off the screen. One breaks an unrelated search box.
 
 ![Synthetic replay of two simultaneous searches. The shared counter loses the left result. Separate counters retain both.](assets/two-searches.gif)
 
@@ -40,6 +65,8 @@ We deliberately built B as a negative control. These are two scenarios for one b
 </details>
 
 ## Install
+
+[![Beastbane on skills.sh](https://skills.sh/b/woorichicken/beastbane)](https://skills.sh/woorichicken/beastbane/beastbane)
 
 From your project directory, run the skills CLI and choose your agent.
 
