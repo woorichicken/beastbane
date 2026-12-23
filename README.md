@@ -4,40 +4,21 @@
 
 **New model. New beast. Unleash it.**
 
-Beastbane is a skill for Claude Code and Codex. Give a new model a project you already know. Ask it to find a missed bug, a slow path or a frustrating workflow, then check a proposed fix against the behavior you want to keep.
+Beastbane is a standalone skill for Claude Code and Codex. Use it on your own repository to find overlooked bugs, measure wasted work and check that a fix preserves the behavior people rely on.
 
-[Install](#install) · [Try it](#usage) · [Run the demo](#two-patches-which-one-ships) · [Timed reviews](references/timed.md)
+[Run the demo](#two-patches-which-one-ships) · [Install](#install) · [Try it](#usage) · [Timed reviews](references/timed.md)
 
-## What did the new model catch?
+> Use Beastbane to review this repository. Reproduce one issue, show a passing control and tell me how to verify a fix. Do not edit any files.
 
-In [CLI Manager v1.60.0](https://github.com/woorichicken/CLI_manager/tree/dc5516440719abae99410ef990c8909e5dd07d9e), switching a session map from **oldest first** to **newest first** could make a direct child disappear from view.
-
-Session A opened B and C. An older saved link also connected B to C. When the traversal visited B first, it placed C under B. The map only shows one level, so C became a count under B.
-
-| Sort order | Direct children shown under A |
-| --- | --- |
-| Oldest first | C and B |
-| Newest first | B, with one more session below it |
-
-We ran three paired reviews with Opus 5.5 and 5.6 on code from nine files. Independent AI reviewers checked the reports against the actual functions without seeing model names. Across the six runs, we confirmed **seven distinct causes**.
-
-| Reported by | Confirmed causes |
-| --- | ---: |
-| Opus 5.5 only | 2 |
-| Both models | 1 |
-| Opus 5.6 only | 4 |
-
-Opus 5.6 found the sorting issue in **one of its three runs**. Opus 5.5 alone caught a duplicate store read when adding checklist items. Each model reported two causes consistently across all three runs. These counts describe this selection and budget.
-
-[Reproduce the map issue and see all six runs](references/cli-manager.md) · No model or API key required for the replay.
+Start with the agent you already use. A single review needs no session manager, background service, issue tracker or previous model run.
 
 ## Two patches. Which one ships?
 
-This separate, synthetic example tests whether a fix preserves existing behavior. Both patches keep stale search results off the screen. One breaks an unrelated search box.
+Two search boxes are open. You type in the first, then the second. Both patches prevent an old response from overwriting a newer one. Only one patch lets both boxes finish their own searches.
 
 ![Synthetic replay of two simultaneous searches. The shared counter loses the left result. Separate counters retain both.](assets/two-searches.gif)
 
-Try the four-case example with Node.js 20+ and Git. It needs no API key, model or package install.
+Run this synthetic example with Git and Node.js 20+. Once cloned, the demo runs offline without an API key, model or package install.
 
 ```sh
 git clone https://github.com/woorichicken/beastbane.git
@@ -102,6 +83,12 @@ Start from a clean, isolated Git checkout. The scripts use Node.js 20+ and Git. 
 | Did the newer model find something different? | Compare on the same commit with matched budgets and tools. Count independently reproduced causes. |
 
 Read [automatic scope](references/automatic.md), [workflow checks](references/workflows.md) and [replay contracts](references/records.md). From the Beastbane checkout, run the local tests with `node --test scripts/*.test.mjs`.
+
+## Optional model comparison
+
+To compare models on your own project, give each one the same revision, tools and budget in separate sessions. Reproduce each claim and count a cause once, even if it appears in multiple runs.
+
+[Read a worked example from an open-source project](references/cli-manager.md). The example is optional and uses a separate repository.
 
 ## Safety
 

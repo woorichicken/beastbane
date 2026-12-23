@@ -5,11 +5,13 @@ description: Revisit existing code with a fresh model to find, reproduce and fix
 
 # Beastbane
 
-Use the requested model, otherwise the current one. Resolve bundled scripts and references relative to this skill directory. Run product checks in an isolated target checkout. A model change alone proves nothing.
+Start in the repository the user selected. Use the requested model, otherwise the current agent. A model change alone proves nothing. Resolve bundled scripts and references relative to this skill directory. Run project checks in an isolated checkout of the target.
+
+A single pass runs in the current agent. It requires no session manager, prior review, external tracker or second model. Use the target repository's own instructions, history and tests. If the user requests a timed review, run the bundled scheduler directly with a trusted worker. Keep integrations optional.
 
 ## Choose the work
 
-Read instructions, tests, changes and issue comments. Pin scope, revision, runtime and model in a clean isolated checkout. Start with unresolved triggers from the latest trusted run. Hold policy decisions. Group by failing function, condition and invariant.
+Pin scope, revision, runtime and model in a clean isolated checkout. Read instructions, tests and recent changes. Include issue comments when available. If a trusted prior run exists for this repository and scope, start with its unresolved triggers unless comparing models blind. Hold policy decisions. Group by failing function, condition and invariant.
 
 - **Unspecified area**. Use [automatic scope](references/automatic.md). Cover different areas and adjust after each result. Respect explicit scope.
 - **Workflow review**. Use [workflow checks](references/workflows.md) to find confusing behavior, unnecessary steps and repetitive recovery. Measure the same goal and keep confirmations intact.
