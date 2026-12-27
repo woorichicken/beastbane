@@ -4,6 +4,8 @@
 
 **New model. New beast. Unleash it.**
 
+> Part of [woorichicken/skills](https://github.com/woorichicken/skills), where all my agent skills live. This repository stays the source for Beastbane; the collection carries a copy refreshed daily.
+
 Beastbane is a standalone skill for Claude Code and Codex. Use it on your own repository to find overlooked bugs, measure wasted work and check that a fix preserves the behavior people rely on.
 
 [Run the demo](#two-patches-which-one-ships) · [Install](#install) · [Try it](#usage) · [Timed reviews](references/timed.md)
