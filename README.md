@@ -1,10 +1,13 @@
+> [!IMPORTANT]
+> **This repository is archived (2026-12-27). The skill moved to [woorichicken/skills](https://github.com/woorichicken/skills)**, where updates, issues and pull requests continue.
+> Install or reinstall from there: `npx skills add woorichicken/skills@beastbane`
+> The demo below still runs from this repository.
+
 ![Beastbane — New model. New beast. Unleash it. A horned wolf breaks its chain and stalks a tiny bug.](assets/chainbreaker.png)
 
 # Beastbane
 
 **New model. New beast. Unleash it.**
-
-> Part of [woorichicken/skills](https://github.com/woorichicken/skills), where all my agent skills live. This repository stays the source for Beastbane; the collection carries a copy refreshed daily.
 
 Beastbane is a standalone skill for Claude Code and Codex. Use it on your own repository to find overlooked bugs, measure wasted work and check that a fix preserves the behavior people rely on.
 
@@ -54,7 +57,7 @@ We deliberately built B as a negative control. These are two scenarios for one b
 From your project directory, run the skills CLI and choose your agent.
 
 ```sh
-npx skills add woorichicken/beastbane@beastbane
+npx skills add woorichicken/skills@beastbane
 ```
 
 Or install from a local checkout with `npx skills add /path/to/beastbane`. Review the files before enabling the skill. The demo above works independently of the agent.
